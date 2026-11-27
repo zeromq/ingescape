@@ -32,7 +32,7 @@
 //  INGESCAPE version macros for compile-time API detection
 #define INGESCAPE_VERSION_MAJOR 4
 #define INGESCAPE_VERSION_MINOR 7
-#define INGESCAPE_VERSION_PATCH 0
+#define INGESCAPE_VERSION_PATCH 1
 
 #define INGESCAPE_MAKE_VERSION(major, minor, patch) \
 ((major) * 10000 + (minor) * 100 + (patch))
@@ -826,6 +826,10 @@ INGESCAPE_EXPORT void igs_set_command_line(const char *line);
 INGESCAPE_EXPORT void igs_set_command_line_from_args(int argc, const char * argv[]); //first element is replaced by absolute exec path on UNIX systems
 INGESCAPE_EXPORT char * igs_command_line(void); //caller owns returned value
 
+/*VERBOSE
+ Enable or disable in-depth verbose messages in the ZMQ stack*/
+INGESCAPE_EXPORT void igs_set_verbose(bool); //enable in-depth verbose (default is false)
+INGESCAPE_EXPORT bool igs_verbose(bool);
 
 //LOGS MANAGEMENT
 INGESCAPE_EXPORT void igs_log_set_console(bool); //enable logs in console (ERROR and FATAL are always displayed)

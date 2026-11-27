@@ -225,7 +225,8 @@ static void s_monitor_init_loop (zsock_t *pipe, void *args)
 {
     IGS_UNUSED (args)
     core_context->monitor->loop = zloop_new ();
-    // zloop_set_verbose (core_context->monitor->loop, false);
+    if (core_context->verbose)
+        zloop_set_verbose (core_context->monitor->loop, true);
     zloop_reader (core_context->monitor->loop, pipe, s_monitor_manage_parent, NULL);
     zloop_reader_set_tolerant (core_context->monitor->loop, pipe);
     zloop_timer (core_context->monitor->loop, core_context->monitor->period, 0, igs_monitor_trigger_network_check, NULL);

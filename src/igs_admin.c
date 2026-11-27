@@ -486,3 +486,13 @@ void igs_log_set_file_max_line_length (size_t size)
     core_init_agent ();
     core_context->log_file_max_line_length = size;
 }
+
+void igs_set_verbose(bool b){
+    core_init_context();
+    core_context->verbose = b;
+}
+
+bool igs_verbose(bool b){
+    core_init_context();
+    return core_context->verbose;
+}

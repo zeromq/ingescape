@@ -3093,7 +3093,10 @@ static void s_run_loop (zsock_t *mypipe, void *args)
 
     context->loop = zloop_new ();
     assert (context->loop);
-    zloop_set_verbose (context->loop, false);
+    if (core_context->verbose)
+        zloop_set_verbose (context->loop, true);
+    else
+        zloop_set_verbose (context->loop, false);
     zloop_reader (context->loop, mypipe, s_manage_parent, context);
     zloop_reader_set_tolerant (context->loop, mypipe);
     zloop_reader (context->loop, zyre_socket (context->node), s_manage_zyre_incoming, context);
@@ -3223,7 +3226,8 @@ void s_init_loop (igs_core_context_t *context)
             return;
         }
     }
-    // zyre_set_verbose(context->node);
+    if (core_context->verbose)
+        zyre_set_verbose(context->node);
     s_unlock_zyre_peer (__FUNCTION__, __LINE__);
     if (context->our_agent_endpoint) {
         s_lock_zyre_peer (__FUNCTION__, __LINE__);
