@@ -83,7 +83,11 @@ print ("OK")
 igs.log_set_console(False)
 igs.log_set_syslog(False)
 
+print ("[Global API] IPCs")
+igs.set_ipc_readable_by_all_users(True)
+igs.set_ipc_readable_by_all_users(False)
 
+print ("[Global API] Version")
 assert igs.version() > 0
 assert igs.protocol() >= 2
 
