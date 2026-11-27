@@ -99,7 +99,7 @@ void admin_log (igsagent_t *agent,
         s_lock_initialized = true;
     }
     IGS_MUTEX_LOCK (lock);
-    
+
     // generate log entries for stream and file
     va_list list;
     char *full_log_content_rectified = NULL;
@@ -129,11 +129,11 @@ void admin_log (igsagent_t *agent,
         full_log_length_rectified = j;
     }
 
-    
+
     if (core_context->log_in_stream && core_context->logger)
         zstr_sendf (core_context->logger, "%s;%s;%s;%s\n",
                     agent->definition->name, log_levels[level], function, full_log_content_rectified);
-    
+
     if (core_context->log_in_file && level >= core_context->log_file_level) {
         full_log_content_rectified[full_log_length_rectified] = '\0';
         if (!core_context->log_file && strlen (core_context->log_file_path) == 0) {
@@ -200,13 +200,13 @@ void admin_log (igsagent_t *agent,
                 printf ("error while writing logs in %s\n", core_context->log_file_path);
         }
     }
-    
+
     if (core_context->log_in_syslog || (core_context->log_in_console && level >= core_context->log_level)){
         va_start (list, fmt);
         vsnprintf (log_content, IGS_MAX_LOG_LENGTH, fmt, list);
         va_end (list);
     }
-    
+
     if (core_context->log_in_console && level >= core_context->log_level) {
         if (level >= IGS_LOG_WARN) {
             if (core_context->use_color_in_console)
@@ -227,7 +227,7 @@ void admin_log (igsagent_t *agent,
                          log_levels[level], function, log_content);
         }
     }
-    
+
     if (core_context->log_in_syslog){
 #if defined (__UNIX__)
 #   if defined (__UTYPE_ANDROID)
@@ -251,7 +251,7 @@ void admin_log (igsagent_t *agent,
             case IGS_LOG_TRACE:
                 priority = ANDROID_LOG_VERBOSE;
                 break;
-                
+
             default:
                 break;
         }
@@ -278,7 +278,7 @@ void admin_log (igsagent_t *agent,
             case IGS_LOG_TRACE:
                 priority = LOG_DEBUG;
                 break;
-                
+
             default:
                 break;
         }
@@ -287,10 +287,10 @@ void admin_log (igsagent_t *agent,
 #   endif
 #endif
     }
-    
+
     if (full_log_content_rectified)
         free (full_log_content_rectified);
-    
+
     IGS_MUTEX_UNLOCK (lock);
 }
 
@@ -492,7 +492,7 @@ void igs_set_verbose(bool b){
     core_context->verbose = b;
 }
 
-bool igs_verbose(bool b){
+bool igs_verbose(){
     core_init_context();
     return core_context->verbose;
 }

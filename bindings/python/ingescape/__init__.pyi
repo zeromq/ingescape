@@ -779,6 +779,13 @@ def fatal(value: str) -> int:
     """Emit a FATAL-level log message."""
     ...
 
+def set_verbose(value: bool) -> int:
+    """(De)activate the verbose mode"""
+    ...
+def verbose() -> bool:
+    """Returns True is verbose mode is active. False otherwise."""
+    ...
+
 # --- Elections -------------------------------------------------------------
 def election_join(election_name: str) -> int:
     """Join a named election between agents on separate peers."""
@@ -850,6 +857,10 @@ def set_ipc_dir(path: str) -> int:
     ...
 def ipc_dir() -> str:
     """Return the IPC folder path (UNIX only)."""
+    ...
+
+def set_ipc_readable_by_all_users(value: bool) -> int:
+    """Make IPC files readable by all users"""
     ...
 
 # --- Network advanced ------------------------------------------------------

@@ -365,3 +365,20 @@ PyObject * igs_log_no_warning_if_undefined_service_wrapper(PyObject *self, PyObj
     igs_log_no_warning_if_undefined_service(enable);
     return PyLong_FromLong(0);
 }
+
+PyObject * set_verbose_wrapper(PyObject *self, PyObject *args)
+{
+    bool enable = true;
+    if (!PyArg_ParseTuple(args, "b", &enable))
+        return NULL;
+    igs_set_verbose(enable);
+    return PyLong_FromLong(0);
+}
+
+PyObject * verbose_wrapper(PyObject *self, PyObject *args)
+{
+    if(igs_verbose())
+        Py_RETURN_TRUE;
+    else
+        Py_RETURN_FALSE;
+}

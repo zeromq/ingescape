@@ -288,8 +288,7 @@ static PyMethodDef Ingescape_methods[] =
     {"log_set_console_level", log_set_console_level_wrapper, METH_VARARGS, "log_set_console_level(level, )\n--\n\n "},
     {"log_console_level", log_console_level_wrapper, METH_VARARGS, "log_console_level()\n--\n\n "},
     {"log_set_file_level", log_set_file_level_wrapper, METH_VARARGS, "log_set_file_level(level, )\n--\n\n "},
-    {"log_set_file_max_line_length", log_set_file_max_line_length_wrapper, METH_VARARGS,
-        "log_set_file_max_line_length(size, )\n--\n\n "},
+    {"log_set_file_max_line_length", log_set_file_max_line_length_wrapper, METH_VARARGS, "log_set_file_max_line_length(size, )\n--\n\n "},
     {"log_include_data", log_include_data_wrapper, METH_VARARGS, "log_include_data(enable, )\n--\n\n "},
     {"log_include_services", igs_log_include_services_wrapper, METH_VARARGS, "log_include_services(enable, )\n--\n\n "},
     {"log_no_warning_if_undefined_service", igs_log_no_warning_if_undefined_service_wrapper, METH_VARARGS, "log_no_warning_if_undefined_service(enable, )\n--\n\n "},
@@ -299,6 +298,10 @@ static PyMethodDef Ingescape_methods[] =
     {"warn", warn_wrapper, METH_VARARGS, "warn(value, )\n--\n\n "},
     {"error", error_wrapper, METH_VARARGS, "error(value, )\n--\n\n "},
     {"fatal", fatal_wrapper, METH_VARARGS, "fatal(value, )\n--\n\n "},
+
+    // Verbose
+    {"set_verbose", set_verbose_wrapper, METH_VARARGS, "set_verbose(value, )\n--\n\n "},
+    {"verbose", verbose_wrapper, METH_VARARGS, "verbose()\n--\n\n "},
 
     // Election
     {"election_join", election_join_wrapper, METH_VARARGS, "election_join(election_name, )\n--\n\n "},
@@ -330,7 +333,7 @@ static PyMethodDef Ingescape_methods[] =
     {"has_ipc", igs_has_ipc_wrapper, METH_NOARGS, "has_ipc()\n--\n\n "},
     {"set_ipc_dir", igs_set_ipc_dir_wrapper, METH_VARARGS, "set_ipc_dir(path, )\n--\n\n "},
     {"ipc_dir", igs_ipc_dir_wrapper, METH_NOARGS, "ipc_dir()\n--\n\n "},
-    {"set_ipc_readable_by_all_users", igs_set_ipc_readable_by_all_users_wrapper, METH_VARARGS, "set_ipc_readable_by_all_users(allow, )\n--\n\n "},
+    {"set_ipc_readable_by_all_users", igs_set_ipc_readable_by_all_users_wrapper, METH_VARARGS, "set_ipc_readable_by_all_users(value, )\n--\n\n "},
 
     // net
     {"net_set_log_stream_port", igs_net_set_log_stream_port_wrapper, METH_VARARGS, "net_set_log_stream_port(port, )\n--\n\n "},
