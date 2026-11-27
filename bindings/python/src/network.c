@@ -313,6 +313,15 @@ PyObject * igs_ipc_dir_wrapper(PyObject *self, PyObject *args)
     }
 }
 
+PyObject * igs_set_ipc_readable_by_all_users_wrapper(PyObject *self, PyObject *args)
+{
+    bool allow = false;
+    if (!PyArg_ParseTuple(args, "b", &allow))
+        return NULL;
+    igs_set_ipc_readable_by_all_users(allow);
+    return PyLong_FromLong(IGS_SUCCESS);
+}
+
 PyObject * igs_set_ipc_wrapper(PyObject *self, PyObject *args)
 {
     bool allow = true;
