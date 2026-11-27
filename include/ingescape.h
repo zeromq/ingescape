@@ -649,7 +649,7 @@ INGESCAPE_EXPORT igs_result_t igs_peer_remove_header(const char *key);
  as many brokers as you want. At least one declared broker is necessary to
  use igs_start_with_brokers. Use igs_clear_brokers to remove all the current
  brokers.
- • The endpoint in igs_broker_enable_with_endpoint is the broker address we should 
+ • The endpoint in igs_broker_enable_with_endpoint is the broker address we should
  be reached at as a broker if we want to be one. Using igs_broker_enable_with_endpoint
  makes us a broker when starting.
  • The endpoint in igs_broker_set_advertized_endpoint replaces the one declared in
@@ -829,7 +829,7 @@ INGESCAPE_EXPORT char * igs_command_line(void); //caller owns returned value
 /*VERBOSE
  Enable or disable in-depth verbose messages in the ZMQ stack*/
 INGESCAPE_EXPORT void igs_set_verbose(bool); //enable in-depth verbose (default is false)
-INGESCAPE_EXPORT bool igs_verbose(bool);
+INGESCAPE_EXPORT bool igs_verbose(void);
 
 //LOGS MANAGEMENT
 INGESCAPE_EXPORT void igs_log_set_console(bool); //enable logs in console (ERROR and FATAL are always displayed)
